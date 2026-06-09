@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>أكاديمية أيلان | Académie Aylan</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="lang-ar">
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <a href="/" class="logo-container">
+    <img src="/images/logo.png" alt="Académie Aylan" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-text">
+      <span class="logo-sub">ACADÉMIE</span>
+      <span class="logo-main">AYLAN</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#programs" data-i18n="nav_programs">البرامج</a></li>
+    <li><a href="#features" data-i18n="nav_features">مميزاتنا</a></li>
+    <li><a href="#contact"  data-i18n="nav_contact">تواصل معنا</a></li>
+    <li><a href="/inscription" class="nav-cta" data-i18n="nav_register">التسجيل الآن</a></li>
+  </ul>
+
+  <!-- Language Switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="I18n.setLang('ar')" data-lang="ar">ع</button>
+    <button class="lang-btn"        onclick="I18n.setLang('fr')" data-lang="fr">FR</button>
+    <button class="lang-btn"        onclick="I18n.setLang('en')" data-lang="en">EN</button>
+  </div>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">✂️ &nbsp;<span data-i18n="hero_badge">أكاديمية الحلاقة الاحترافية</span>&nbsp; ✂️</div>
+    <h1 class="hero-title" data-i18n="hero_title">مدرسة أيلان للحلاقة الاحترافية</h1>
+    <p class="hero-tagline" data-i18n="hero_tagline">
+      ابدأ مسيرتك المهنية في عالم الحلاقة — تدريب احترافي، شهادة معتمدة، ومستقبل واعد
+    </p>
+    <div class="hero-actions">
+      <a href="#programs" class="btn-primary" data-i18n="hero_cta">اكتشف البرامج</a>
+      <a href="#contact"  class="btn-outline"  data-i18n="hero_cta2">تواصل معنا</a>
+    </div>
+  </div>
+  <div class="hero-scroll" data-i18n="hero_scroll">اكتشف</div>
+</section>
+
+<!-- ══ STATS BAR ══ -->
+<div class="stats-bar">
+  <div class="stat-item">
+    <span class="stat-number">+500</span>
+    <span class="stat-label" data-i18n="stat_graduates">خريج محترف</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">10+</span>
+    <span class="stat-label" data-i18n="stat_years">سنوات خبرة</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">95%</span>
+    <span class="stat-label" data-i18n="stat_employ">نسبة التوظيف</span>
+  </div>
+  <div class="stat-item">
+    <span class="stat-number">15+</span>
+    <span class="stat-label" data-i18n="stat_programs">برنامج تدريبي</span>
+  </div>
+</div>
+
+<!-- ══ PROGRAMS ══ -->
+<section class="section" id="programs">
+  <div class="section-header">
+    <div class="section-label" data-i18n="programs_label">✦ برامجنا التدريبية ✦</div>
+    <h2 class="section-title" data-i18n="programs_title">اختر البرنامج المناسب لك</h2>
+    <p class="section-sub"    data-i18n="programs_subtitle">برامج متكاملة مصممة لتحويلك إلى محترف في عالم الحلاقة</p>
+  </div>
+  <div class="divider"><span class="divider-icon">✂️</span></div>
+  <div id="programs-grid" class="programs-grid">
+    <div class="loader"><div class="spinner"></div> <span data-i18n="program_loading">جارٍ تحميل البرامج...</span></div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section section-dark" id="features">
+  <div class="section-header">
+    <div class="section-label" data-i18n="features_label">✦ لماذا أكاديمية أيلان ✦</div>
+    <h2 class="section-title"  data-i18n="features_title">مميزات التدريب لدينا</h2>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🏆</div>
+      <div class="feature-title" data-i18n="feat1_title">شهادة معتمدة</div>
+      <p class="feature-text"   data-i18n="feat1_desc">شهادة احترافية معترف بها تفتح لك أبواب العمل في الجزائر والخارج</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✂️</div>
+      <div class="feature-title" data-i18n="feat2_title">تدريب عملي</div>
+      <p class="feature-text"   data-i18n="feat2_desc">تدريب مكثف على عملاء حقيقيين في صالون مجهز بأحدث المعدات</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">👨‍🏫</div>
+      <div class="feature-title" data-i18n="feat3_title">مدربون خبراء</div>
+      <p class="feature-text"   data-i18n="feat3_desc">أساتذة ذوو خبرة دولية في أحدث أساليب الحلاقة والتصفيف</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📅</div>
+      <div class="feature-title" data-i18n="feat4_title">مواعيد مرنة</div>
+      <p class="feature-text"   data-i18n="feat4_desc">برامج صباحية ومسائية لتناسب جداولكم الدراسية والمهنية</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">💼</div>
+      <div class="feature-title" data-i18n="feat5_title">دعم التوظيف</div>
+      <p class="feature-text"   data-i18n="feat5_desc">شبكة علاقات واسعة تساعدك في إيجاد فرصة عمل بعد التخرج مباشرة</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🪒</div>
+      <div class="feature-title" data-i18n="feat6_title">أدوات احترافية</div>
+      <p class="feature-text"   data-i18n="feat6_desc">تدريب على أفضل الأدوات والمنتجات المستخدمة في أرقى الصالونات</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ══ -->
+<section class="section" id="contact">
+  <div class="section-header">
+    <div class="section-label"  data-i18n="contact_label">✦ تواصل معنا ✦</div>
+    <h2 class="section-title"   data-i18n="contact_title">نحن هنا لمساعدتك</h2>
+    <p class="section-sub"      data-i18n="contact_subtitle">تواصل معنا عبر واتساب أو زرنا مباشرة</p>
+  </div>
+  <div class="features-grid" style="max-width:780px">
+    <div class="feature-card">
+      <div class="feature-icon">📱</div>
+      <div class="feature-title" data-i18n="contact_phone">الهاتف / واتساب</div>
+      <p class="feature-text" id="c-phone">—</p>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">📧</div>
+      <div class="feature-title" data-i18n="contact_email">البريد الإلكتروني</div>
+      <p class="feature-text" id="c-email">—</p>
+    </div>
+    <div class="feature-card" style="grid-column:span 2">
+      <div class="feature-icon">📍</div>
+      <div class="feature-title" data-i18n="contact_address">العنوان</div>
+      <p class="feature-text" id="c-address">—</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-logo-area">
+    <div style="display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:.5rem">
+      <img src="/images/logo.png" alt="Académie Aylan" class="logo-img" style="width:44px;height:44px" onerror="this.style.display='none'">
+      <div class="logo-text">
+        <span class="logo-sub">ACADÉMIE</span>
+        <span class="logo-main" style="font-size:1.1rem">AYLAN</span>
+      </div>
+    </div>
+    <p style="color:var(--warm-gray);font-size:.85rem" data-i18n="footer_tagline">مدرسة أيلان للحلاقة الاحترافية</p>
+  </div>
+  <div class="footer-contact" id="footer-contact"></div>
+  <p class="footer-copy">
+    © 2026 Académie Aylan — <span data-i18n="footer_rights">جميع الحقوق محفوظة</span>
+  </p>
+</footer>
+
+<div id="toast"></div>
+
+<script src="/js/translations.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script>
+/* ── Boot i18n ── */
+I18n.init();
+
+/* ── Re-render dynamic content whenever language changes ── */
+document.addEventListener('langchange', loadPageData);
+
+/* ── Helpers ── */
+function fmtDate(d) {
+  if (!d) return '';
+  const [y, m, day] = d.split('-');
+  return `${day}/${m}/${y}`;
+}
+
+/* ── Fetch and render programs + contact info ── */
+async function loadPageData() {
+  const [programs, settings] = await Promise.all([
+    fetch('/api/programs').then(r => r.json()).catch(() => []),
+    fetch('/api/settings/public').then(r => r.json()).catch(() => ({}))
+  ]);
+
+  /* Programs grid */
+  const grid = document.getElementById('programs-grid');
+  if (!programs.length) {
+    grid.innerHTML = `<p style="text-align:center;color:var(--warm-gray);grid-column:1/-1;padding:2rem">
+      ${I18n.t('program_empty')}
+    </p>`;
+  } else {
+    grid.innerHTML = programs.map(p => `
+      <div class="program-card">
+        <div class="program-badge">${I18n.t('program_badge')}</div>
+        <div class="program-name">${p.name}</div>
+        <p class="program-desc">${p.description || ''}</p>
+        <div class="program-meta">
+          <div class="program-meta-item">
+            <span class="program-meta-label">${I18n.t('program_start')}</span>
+            <span class="program-meta-value">${fmtDate(p.start_date)}</span>
+          </div>
+          <div class="program-meta-item">
+            <span class="program-meta-label">${I18n.t('program_end')}</span>
+            <span class="program-meta-value">${fmtDate(p.end_date)}</span>
+          </div>
+          ${p.duration ? `
+          <div class="program-meta-item">
+            <span class="program-meta-label">${I18n.t('program_duration')}</span>
+            <span class="program-meta-value">${p.duration}</span>
+          </div>` : ''}
+          <div class="program-meta-item">
+            <span class="program-meta-label">${I18n.t('program_location')}</span>
+            <span class="program-meta-value">${I18n.t('program_location_val')}</span>
+          </div>
+        </div>
+        <div class="program-price">
+          ${Number(p.price).toLocaleString()} <span>${I18n.t('currency')}</span>
+        </div>
+        <a href="/inscription?program_id=${p.id}" class="program-btn">
+          ${I18n.t('program_register')}
+        </a>
+      </div>
+    `).join('');
+  }
+
+  /* Contact info */
+  document.getElementById('c-phone').textContent   = settings.school_phone   || '—';
+  document.getElementById('c-email').textContent   = settings.school_email   || '—';
+  document.getElementById('c-address').textContent = settings.school_address || '—';
+  document.getElementById('footer-contact').innerHTML = `
+    <span>📱 ${settings.school_phone   || ''}</span>
+    <span>📧 ${settings.school_email   || ''}</span>
+    <span>📍 ${settings.school_address || ''}</span>
+  `;
+}
+
+/* Initial load */
+loadPageData();
+</script>
+</body>
+</html>

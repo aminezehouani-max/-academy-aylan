@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>دخول الإدارة | Académie Aylan</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<div class="admin-login-wrapper">
+  <div class="admin-login-box">
+
+    <div class="admin-login-header">
+      <div style="display:flex;justify-content:center">
+        <img src="/images/logo.png" alt="Académie Aylan" class="logo-img" style="width:64px;height:64px" onerror="this.style.display='none'">
+      </div>
+      <div class="logo-text" style="align-items:center;margin-top:.8rem">
+        <span class="logo-sub" style="text-align:center">ACADÉMIE</span>
+        <span class="logo-main" style="text-align:center">AYLAN</span>
+      </div>
+      <h1 class="admin-login-title">لوحة الإدارة</h1>
+      <p class="admin-login-sub">أدخل بياناتك للوصول إلى لوحة التحكم</p>
+    </div>
+
+    <div class="divider"><span class="divider-icon">✦</span></div>
+
+    <div class="login-error" id="login-error" role="alert"></div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="username">اسم المستخدم</label>
+        <input class="form-input" type="text" id="username" name="username"
+               placeholder="admin" required autocomplete="username">
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">كلمة المرور</label>
+        <input class="form-input" type="password" id="password" name="password"
+               placeholder="••••••••" required autocomplete="current-password">
+      </div>
+      <button type="submit" id="login-btn"
+              class="btn-primary" style="width:100%;margin-top:.5rem;clip-path:none;padding:14px">
+        دخول إلى لوحة التحكم
+      </button>
+    </form>
+
+    <p style="text-align:center;margin-top:1.5rem">
+      <a href="/" style="color:var(--warm-gray);font-size:.82rem;transition:color .2s"
+         onmouseover="this.style.color='var(--gold-hint)'"
+         onmouseout="this.style.color='var(--warm-gray)'">
+        → العودة إلى الموقع
+      </a>
+    </p>
+  </div>
+</div>
+
+<script>
+// If already logged in → go straight to dashboard (use /check: always JSON, never redirect)
+fetch('/api/admin/check', { credentials: 'include', cache: 'no-store' })
+  .then(r => { if (r.ok) window.location.replace('/admin/dashboard'); })
+  .catch(() => {}); // ignore errors — just show the login form
+
+document.getElementById('login-form').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const errEl = document.getElementById('login-error');
+  const btn   = document.getElementById('login-btn');
+  errEl.style.display = 'none';
+  btn.disabled    = true;
+  btn.textContent = 'جارٍ التحقق...';
+
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      credentials: 'include',   // critical: store session cookie from response
+      body: JSON.stringify({
+        username: document.getElementById('username').value,
+        password: document.getElementById('password').value
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'خطأ في الدخول');
+    window.location.replace('/admin/dashboard'); // replace so Back button won't loop
+  } catch (err) {
+    errEl.textContent   = '⚠️ ' + err.message;
+    errEl.style.display = 'block';
+    btn.disabled        = false;
+    btn.textContent     = 'دخول إلى لوحة التحكم';
+  }
+});
+</script>
+</body>
+</html>

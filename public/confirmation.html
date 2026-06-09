@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>تم التسجيل | Académie Aylan</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cairo:wght@300;400;600;700&family=Cinzel:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    .confirm-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6rem 2rem 3rem;
+    }
+    .confirm-card {
+      max-width: 560px;
+      width: 100%;
+      background: rgba(237,232,223,.04);
+      border: 1px solid rgba(196,169,107,.2);
+      padding: 3rem 2.5rem;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .confirm-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold-hint), transparent);
+    }
+    .confirm-icon {
+      font-size: 4rem;
+      margin-bottom: 1.2rem;
+      animation: pop .5s ease-out;
+    }
+    @keyframes pop {
+      0%   { transform: scale(0); opacity: 0; }
+      70%  { transform: scale(1.15); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .confirm-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--cream);
+      margin-bottom: .8rem;
+    }
+    .confirm-sub {
+      color: var(--warm-gray);
+      font-size: .95rem;
+      line-height: 1.9;
+      margin-bottom: 2rem;
+    }
+    .confirm-detail {
+      background: rgba(196,169,107,.07);
+      border: 1px solid rgba(196,169,107,.2);
+      padding: 1.2rem 1.5rem;
+      margin-bottom: 2rem;
+      text-align: right;
+      font-size: .9rem;
+    }
+    .confirm-detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(196,169,107,.08);
+    }
+    .confirm-detail-row:last-child { border-bottom: none; }
+    .cd-label { color: var(--warm-gray); }
+    .cd-value { color: var(--cream); font-weight: 600; }
+    .confirm-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      margin-bottom: 2rem;
+      text-align: right;
+    }
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: .88rem;
+      color: var(--cream-dark);
+      line-height: 1.6;
+    }
+    .step-num {
+      background: rgba(196,169,107,.15);
+      color: var(--gold-hint);
+      font-family: 'Cinzel', serif;
+      font-size: .75rem;
+      font-weight: 700;
+      min-width: 24px;
+      height: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* LTR overrides for confirm detail */
+    body.lang-fr .confirm-detail,
+    body.lang-en .confirm-detail { text-align: left; }
+    body.lang-fr .steps,
+    body.lang-en .steps { text-align: left; }
+  </style>
+</head>
+<body class="lang-ar">
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar">
+  <a href="/" class="logo-container">
+    <img src="/images/logo.png" alt="Académie Aylan" class="logo-img" onerror="this.style.display='none'">
+    <div class="logo-text">
+      <span class="logo-sub">ACADÉMIE</span>
+      <span class="logo-main">AYLAN</span>
+    </div>
+  </a>
+
+  <!-- Language Switcher -->
+  <div class="lang-switcher">
+    <button class="lang-btn active" onclick="I18n.setLang('ar')" data-lang="ar">ع</button>
+    <button class="lang-btn"        onclick="I18n.setLang('fr')" data-lang="fr">FR</button>
+    <button class="lang-btn"        onclick="I18n.setLang('en')" data-lang="en">EN</button>
+  </div>
+</nav>
+
+<div class="confirm-wrap">
+  <div class="confirm-card">
+
+    <div class="confirm-icon">🎉</div>
+
+    <h1 class="confirm-title" id="c-title" data-i18n="confirm_title">
+      تم إرسال طلب تسجيلك!
+    </h1>
+
+    <p class="confirm-sub" id="c-sub"></p>
+
+    <!-- Registration summary (filled by JS) -->
+    <div class="confirm-detail" id="confirm-detail"></div>
+
+    <!-- Next steps -->
+    <div class="steps" id="confirm-steps"></div>
+
+    <div class="confirm-actions">
+      <a href="/" class="btn-primary" style="clip-path:none" data-i18n="confirm_back">
+        العودة للصفحة الرئيسية
+      </a>
+      <a href="/#programs" class="btn-outline" data-i18n="confirm_more">
+        استعراض البرامج
+      </a>
+    </div>
+
+  </div>
+</div>
+
+<div id="toast"></div>
+
+<script src="/js/translations.js"></script>
+<script src="/js/i18n.js"></script>
+<script src="/js/main.js"></script>
+<script>
+/* ── Read URL params ── */
+const p        = new URLSearchParams(window.location.search);
+const name     = p.get('name')    || '—';
+const progName = p.get('program') || '—';
+const deposit  = p.get('deposit') || '—';
+const langParam = p.get('lang');   // honour the lang the user chose during inscription
+
+/* ── Boot i18n — use the lang from URL if present ── */
+if (langParam && ['ar','fr','en'].includes(langParam)) {
+  localStorage.setItem('aylan_lang', langParam);
+}
+I18n.init();
+updateActiveLangBtn();
+
+/* ── Render dynamic content (re-called on lang change) ── */
+function renderPage() {
+  /* Subtitle */
+  document.getElementById('c-sub').innerHTML =
+    `${I18n.t('confirm_thankyou')} <strong style="color:var(--cream)">${name}</strong>,<br>
+     ${I18n.t('confirm_saved')}`;
+
+  /* Detail card */
+  const cur = I18n.t('currency');
+  document.getElementById('confirm-detail').innerHTML = `
+    <div class="confirm-detail-row">
+      <span class="cd-label">${I18n.t('confirm_reg')}</span>
+      <span class="cd-value">${name}</span>
+    </div>
+    <div class="confirm-detail-row">
+      <span class="cd-label">${I18n.t('confirm_prog')}</span>
+      <span class="cd-value">${progName}</span>
+    </div>
+    <div class="confirm-detail-row">
+      <span class="cd-label">${I18n.t('confirm_deposit')}</span>
+      <span class="cd-value" style="color:var(--gold-hint)">${deposit} ${cur}</span>
+    </div>
+  `;
+
+  /* Steps */
+  document.getElementById('confirm-steps').innerHTML = [
+    'confirm_step1',
+    'confirm_step2',
+    'confirm_step3'
+  ].map((key, i) => `
+    <div class="step">
+      <div class="step-num">${i + 1}</div>
+      <span>${I18n.t(key)}</span>
+    </div>
+  `).join('');
+}
+
+/* Initial render + re-render on lang switch */
+renderPage();
+document.addEventListener('langchange', renderPage);
+</script>
+</body>
+</html>
